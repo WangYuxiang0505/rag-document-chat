@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG 文档知识库</title>
+    <script>
+      // naive-ui 用 ResizeObserver 撑开输入框。这个报错不影响功能，
+      // 但 Vite 会把它当成运行时错误打到终端。必须早于 /@vite/client 注册。
+      window.addEventListener(
+        'error',
+        (event) => {
+          const message = event.message || (event.error && event.error.message) || ''
+          if (String(message).includes('ResizeObserver loop')) {
+            event.stopImmediatePropagation()
+          }
+        },
+        true,
+      )
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
